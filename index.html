@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-kit="reserva">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calculadora de Reserva de Emergência: Quanto Guardar e Prazo | Reserva Clara</title>
+  <meta name="description" content="Calcule quanto guardar na reserva de emergência (CLT, MEI ou autônomo), rendimento em 100% do CDI e em quantos meses você atinge sua meta.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://ferramentasonline.site/reserva/">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2B2D30">
+  <meta name="generator" content="Kit Claro 2.0.0">
+  <link rel="icon" href="/reserva/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/cetrel/tokens.css?v=2.0.0">
+  <link rel="stylesheet" href="/kit.css?v=2.0.0">
+  <link rel="stylesheet" href="/reserva/app.css?v=2.0.0">
+  <script src="/cetrel/cetrel.js?v=2.0.0" defer></script>
+  <script src="/kit.js?v=2.0.0" defer></script>
+  <script src="/reserva/visual.js?v=2.0.0" defer></script>
+  <script src="/reserva/app.js?v=2.0.0" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Reserva Clara",
+    "url": "https://ferramentasonline.site/reserva/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "pt-BR",
+    "description": "Calculadora gratuita de reserva de emergência por perfil de renda e prazo estimado para montar a meta com juros compostos.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+  }
+  </script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top no-print"><div class="wrap">
+  <a class="brand" href="/reserva/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2L4 5.5v6.2c0 5.1 3.4 9.6 8 10.8 4.6-1.2 8-5.7 8-10.8V5.5L12 2zm-1.1 13.4l-3.2-3.2 1.4-1.4 1.8 1.8 4.2-4.2 1.4 1.4-5.6 5.6z" fill="currentColor"/></svg></span><span>Reserva Clara</span></a>
+  <nav aria-label="Navegação">
+    <a href="#guias">Guias</a>
+    <a href="/">Ferramentas</a>
+    <ct-theme-toggle></ct-theme-toggle>
+  </nav>
+</div></header>
+
+<main id="conteudo" class="wrap">
+  <div class="intro">
+    <h1>Calculadora de Reserva de Emergência</h1>
+    <p>Descubra quanto guardar por perfil de renda e em quantos meses você monta sua reserva.</p>
+  </div>
+
+  <section class="bench" id="calculadora" aria-label="Calculadora de reserva de emergência">
+    <div class="bench-mode">
+      <ct-segmented id="modo" raised value="meta" label="Modo de cálculo">
+        <option value="meta">Quanto guardar</option>
+        <option value="tempo">Tempo para montar</option>
+      </ct-segmented>
+    </div>
+
+    <div class="bench-grid">
+      <div class="form">
+        <div id="panel-meta">
+          <div class="row2">
+            <ct-field id="r-gasto" label="Custo fixo mensal (R$)" type="text" inputmode="decimal" placeholder="Ex.: 3.500"></ct-field>
+            <ct-select id="r-perfil" label="Perfil de renda" value="6">
+              <option value="3">Servidor público / alta estabilidade (3m)</option>
+              <option value="6" selected>CLT / renda fixa (6 meses)</option>
+              <option value="12">MEI / autônomo / variável (12 meses)</option>
+            </ct-select>
+          </div>
+          <div class="row2">
+            <ct-field id="r-cdi" label="Taxa CDI anual (% a.a.)" type="text" inputmode="decimal" value="12,15"></ct-field>
+          </div>
+        </div>
+
+        <div id="panel-tempo" hidden>
+          <div class="row2">
+            <ct-field id="r-meta" label="Meta da reserva (R$)" type="text" inputmode="decimal" placeholder="Ex.: 21.000"></ct-field>
+            <ct-field id="r-aporte" label="Aporte mensal (R$)" type="text" inputmode="decimal" placeholder="Ex.: 1.000"></ct-field>
+          </div>
+          <div class="row2">
+            <ct-field id="r-inicial" label="Já guardado (R$)" type="text" inputmode="decimal" placeholder="Ex.: 3.000"></ct-field>
+            <ct-field id="r-taxa" label="Rendimento líq. (% a.a.)" type="text" inputmode="decimal" value="10,5"></ct-field>
+          </div>
+        </div>
+
+        <div class="actions">
+          <ct-button id="btn-ex" variant="soft">Carregar exemplo</ct-button>
+          <ct-button id="btn-limpar" variant="ghost">Limpar</ct-button>
+        </div>
+      </div>
+
+      <div class="out" aria-live="polite" data-peek>
+        <div class="k-val" id="res-main">—</div>
+        <p class="k-note" id="res-sub">Informe seu custo fixo mensal essencial para calcular a meta da reserva.</p>
+        <div class="res-grid" id="res-grid"></div>
+        <div class="out-actions">
+          <ct-button id="btn-copy" variant="soft">Copiar resumo</ct-button>
+        </div>
+        <div class="fig" id="fig"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="guias">
+    <h2>Guias práticos de reserva de emergência</h2>
+    <div class="cards">
+      <a class="card" href="/reserva/como-calcular-reserva-de-emergencia-clt-mei-autonomo/">
+        <h3>Como calcular a reserva (CLT, MEI e autônomo)</h3>
+        <p>Quais contas entram no custo essencial e quantos meses guardar em cada perfil.</p>
+      </a>
+      <a class="card" href="/reserva/onde-guardar-reserva-de-emergencia-cdb-tesouro-selic-poupanca/">
+        <h3>Onde guardar: CDB 100% CDI, Tesouro Selic ou poupança</h3>
+        <p>Comparativo de liquidez diária, segurança (FGC) e rendimento líquido.</p>
+      </a>
+      <a class="card" href="/reserva/quanto-tempo-leva-para-montar-reserva-de-emergencia/">
+        <h3>Quanto tempo leva para montar a reserva</h3>
+        <p>Simulações por faixa de aporte mensal e como o rendimento acelera a meta.</p>
+      </a>
+      <a class="card" href="/reserva/quando-usar-e-como-recompor-a-reserva-de-emergencia/">
+        <h3>Quando usar e como recompor a reserva</h3>
+        <p>Critérios práticos para distinguir emergência real de desejo e refazer o colchão.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Outras ferramentas úteis</h2>
+    <div class="cards">
+      <a class="card" href="https://ferramentasonline.site/juros/"><h3>Juro Claro</h3><p>Simule juros compostos e compare preço à vista vs. parcelado.</p></a>
+      <a class="card" href="https://ferramentasonline.site/salario/"><h3>Salário Claro</h3><p>Calcule salário líquido CLT e 13º salário.</p></a>
+      <a class="card" href="https://ferramentasonline.site/mei/"><h3>MEI Claro</h3><p>Calcule o DAS MEI e o limite de faturamento anual.</p></a>
+    </div>
+  </section>
+</main>
+
+<footer class="bottom no-print">
+  <div class="wrap"><div class="fine"><span>Reserva Clara — Simulação educativa, sem recomendação de investimento. Cálculo 100% local, sem armazenamento ou envio de dados.</span></div></div>
+</footer>
+</body>
+</html>
